@@ -1,0 +1,13 @@
+project_id = "gzpxyziedlvnzywxlxoq"
+
+[functions.ai-assistant]
+verify_jwt = false
+
+[functions.price-compare]
+verify_jwt = false
+
+[functions.catalog-search]
+verify_jwt = false
+
+[functions.marketplace-compare]
+verify_jwt = false

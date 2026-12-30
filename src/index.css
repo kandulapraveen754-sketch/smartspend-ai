@@ -1,0 +1,279 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* SmartSpend AI Centralized Global Orange 3D Design Tokens */
+  --color-brand-primary: #ff7a00;
+  --color-brand-secondary: #e85d04;
+  --color-brand-accent: #ffb000;
+  --color-brand-dark: #1c130c;
+  --color-brand-dark-soft: #2e1a0d;
+  --color-surface-warm: #fff9f2;
+  --color-surface-cream: #fff3e4;
+  --color-surface-peach: #ffe7cc;
+  --color-ink: #1f1a17;
+
+  /* Backward-compatible theme token aliases */
+  --color-midnight: #1c130c;
+  --color-midnight-soft: #2e1a0d;
+  --color-electric-blue: #ff7a00;
+  --color-vibrant-purple: #e85d04;
+  --color-emerald-glow: #ff7a00;
+  --color-cyan-glow: #ffb000;
+  --color-soft-white: #fff9f2;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-surface-warm);
+  }
+
+  body {
+    background: linear-gradient(160deg, #fffaf4 0%, #fff3e4 45%, #fff8ee 100%);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    color: inherit;
+  }
+
+  button, a, select {
+    cursor: pointer;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm Orange-Tinted Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 243, 228, 0.7);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ffb000, #ff7a00);
+  border-radius: 9999px;
+}
+
+/* Global Premium 3D Glassmorphism Card (applies automatically to EVERY card) */
+.ss-card {
+  position: relative;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 247, 237, 0.92) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 122, 0, 0.18);
+  border-radius: 1.2rem;
+  box-shadow:
+    0 2px 6px rgba(28, 19, 12, 0.05),
+    0 14px 34px -16px rgba(255, 122, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease,
+    border-color 260ms ease;
+}
+
+.ss-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(232, 93, 4, 0.32);
+  box-shadow:
+    0 6px 12px rgba(28, 19, 12, 0.06),
+    0 20px 44px -18px rgba(255, 122, 0, 0.32),
+    0 0 0 1px rgba(255, 176, 0, 0.2);
+}
+
+.ss-card-hover {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease,
+    border-color 260ms ease;
+}
+
+.ss-card-hover:hover {
+  transform: translateY(-4px) scale(1.004);
+  border-color: rgba(232, 93, 4, 0.42);
+  box-shadow:
+    0 24px 48px -18px rgba(255, 122, 0, 0.36),
+    0 0 0 1px rgba(255, 176, 0, 0.32);
+}
+
+/* Rich Espresso-Orange Dark Command Card */
+.ss-dark-card {
+  background: linear-gradient(140deg, #1c130c 0%, #3b1c08 55%, #7c2d12 100%);
+  border: 1px solid rgba(255, 176, 0, 0.32);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 24px 60px -22px rgba(124, 45, 18, 0.45),
+    0 0 36px -14px rgba(255, 122, 0, 0.35),
+    inset 0 1px 0 rgba(255, 224, 178, 0.2);
+}
+
+/* Orange Gradient Border Wrapper */
+.ss-grad-border {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 1.5px;
+  background: linear-gradient(135deg, #ff7a00, #e85d04, #ffb000, #ff7a00);
+}
+
+.ss-grad-border-inner {
+  background: linear-gradient(160deg, #ffffff 0%, #fff7ed 100%);
+  backdrop-filter: blur(16px);
+  border-radius: calc(1.25rem - 1.5px);
+}
+
+/* Signature Orange Typography Gradients */
+.text-grad-primary {
+  background: linear-gradient(110deg, #e85d04 0%, #ff7a00 52%, #ffb000 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-grad-savings {
+  background: linear-gradient(110deg, #ffb000 0%, #ff7a00 60%, #ffdd7a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glowing Orange Primary Buttons */
+.btn-electric,
+.btn-emerald-glow {
+  background: linear-gradient(115deg, #ff7a00 0%, #e85d04 100%);
+  color: #ffffff;
+  box-shadow:
+    0 10px 26px -8px rgba(255, 122, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, filter 200ms ease;
+}
+
+.btn-electric:hover,
+.btn-emerald-glow:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 16px 34px -6px rgba(232, 93, 4, 0.62),
+    0 0 24px rgba(255, 176, 0, 0.42);
+}
+
+/* Animated Warm Cream & Light Orange Canvas */
+.ss-ambient-canvas {
+  background-color: #fff9f2;
+  background-image:
+    radial-gradient(at 6% 4%, rgba(255, 122, 0, 0.14) 0px, transparent 44%),
+    radial-gradient(at 94% 6%, rgba(255, 176, 0, 0.15) 0px, transparent 42%),
+    radial-gradient(at 88% 92%, rgba(232, 93, 4, 0.11) 0px, transparent 44%),
+    radial-gradient(at 14% 88%, rgba(255, 176, 0, 0.11) 0px, transparent 46%);
+  background-size: 160% 160%;
+  animation: ambientWarmFlow 16s ease-in-out infinite alternate;
+}
+
+/* Subtle Warm Grid Backdrop */
+.ss-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 122, 0, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 93, 4, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Perspective Utilities */
+.perspective-1000 {
+  perspective: 1100px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Smooth Ambient Keyframes */
+@keyframes ambientWarmFlow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1.5deg); }
+}
+
+@keyframes floatCoin {
+  0%, 100% { transform: translateY(0px) rotateY(0deg); }
+  50% { transform: translateY(-12px) rotateY(22deg); }
+}
+
+@keyframes pulseAura {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.07); }
+}
+
+@keyframes particleDrift {
+  0% { transform: translateY(0px) translateX(0px); opacity: 0; }
+  20% { opacity: 0.78; }
+  80% { opacity: 0.72; }
+  100% { transform: translateY(-48px) translateX(12px); opacity: 0; }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+.animate-float-coin {
+  animation: floatCoin 4.8s ease-in-out infinite;
+}
+
+.animate-pulse-aura {
+  animation: pulseAura 4s ease-in-out infinite;
+}
+
+.animate-gradient-flow {
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+}
+
+/* Make form controls crisp in warm orange theme */
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+  accent-color: #ff7a00;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: #ff7a00;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
