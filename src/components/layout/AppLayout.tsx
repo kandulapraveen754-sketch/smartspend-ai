@@ -22,7 +22,6 @@ import { SyncBadge } from '../ui/StatusBadge';
 import { ToastStack } from '../ui/Toast';
 
 const NAV_ITEMS = [
-  { to: '/dashboard', label: 'Dashboard', shortLabel: 'Home', icon: LayoutDashboard },
   { to: '/search', label: 'Universal Search', shortLabel: 'Search', icon: Search },
   { to: '/products', label: 'Explore Products', shortLabel: 'Explore', icon: PackageSearch },
   { to: '/compare', label: 'Price Comparison', shortLabel: 'Compare', icon: Scale },
@@ -31,9 +30,10 @@ const NAV_ITEMS = [
   { to: '/expenses', label: 'Expense Tracker', shortLabel: 'Expenses', icon: Receipt },
   { to: '/analytics', label: 'Savings Analytics', shortLabel: 'Savings', icon: BarChart3 },
   { to: '/settings', label: 'Budget Settings', shortLabel: 'Settings', icon: Settings },
+  { to: '/dashboard', label: 'Dashboard', shortLabel: 'Dashboard', icon: LayoutDashboard },
 ];
 
-const MOBILE_BAR = [NAV_ITEMS[0], NAV_ITEMS[1], NAV_ITEMS[3], NAV_ITEMS[4], NAV_ITEMS[5]];
+const MOBILE_BAR = [NAV_ITEMS[0], NAV_ITEMS[1], NAV_ITEMS[2], NAV_ITEMS[3], NAV_ITEMS[4]];
 
 const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
   '/dashboard': {
@@ -81,13 +81,14 @@ export function AppLayout() {
   const navigate = useNavigate();
 
   const pendingCount = shoppingItems.filter((i) => !i.purchased).length;
+  const isCinematicShowcase = location.pathname === '/search' || location.pathname === '/assistant';
   const pageMeta = PAGE_TITLES[location.pathname] ?? {
     title: 'SmartSpend AI',
     subtitle: 'Intelligent Family Spending Assistant',
   };
 
   const renderBrand = () => (
-    <NavLink to="/" className="inline-flex items-center gap-2.5">
+    <NavLink to="/search" className="inline-flex items-center gap-2.5">
       <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF7A00] via-[#E85D04] to-[#FFB000] shadow-[0_6px_18px_-4px_rgba(255,122,0,0.65)]">
         <Sparkles className="h-4.5 w-4.5 text-white" />
       </div>
@@ -147,7 +148,11 @@ export function AppLayout() {
   );
 
   return (
-    <div className="min-h-screen ss-ambient-canvas text-[#1C130C]">
+    <div
+      className={`min-h-screen ${
+        isCinematicShowcase ? 'bg-[#040406] text-white' : 'ss-ambient-canvas text-[#1C130C]'
+      }`}
+    >
       {/* Futuristic Midnight Navy Glass Sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col overflow-hidden bg-[#1C130C] text-white shadow-[8px_0_40px_-20px_rgba(16,22,41,0.55)] lg:flex">
         <div className="pointer-events-none absolute -right-16 top-12 h-56 w-56 rounded-full bg-[#E85D04]/22 blur-3xl" />
@@ -233,83 +238,103 @@ export function AppLayout() {
 
       {/* Main Content Stage */}
       <div className="flex min-h-screen flex-col lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-[#FF7A00]/12 bg-[#FFF9F2]/88 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
-          <div className="flex min-w-0 items-center gap-3">
+        {isCinematicShowcase ? (
+          <>
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
-              className="rounded-lg p-2 text-[#1C130C] hover:bg-[#FF7A00]/10 lg:hidden"
+              className="fixed left-4 top-4 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#FFB000]/30 bg-[#1A050D]/65 text-white shadow-lg backdrop-blur-md transition hover:border-[#FFB000]/70 hover:bg-[#3A0718]/80 lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div className="min-w-0">
-              <h1 className="truncate font-display text-base font-extrabold text-[#1C130C] sm:text-lg">
-                {pageMeta.title}
-              </h1>
-              <p className="hidden truncate text-xs text-slate-500 sm:block">{pageMeta.subtitle}</p>
-            </div>
-          </div>
+            <main className="relative w-full flex-1 p-0">
+              <Outlet />
+            </main>
+          </>
+        ) : (
+          <>
+            <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-[#FF7A00]/12 bg-[#FFF9F2]/88 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
+              <div className="flex min-w-0 items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen(true)}
+                  aria-label="Open navigation menu"
+                  className="rounded-lg p-2 text-[#1C130C] hover:bg-[#FF7A00]/10 lg:hidden"
+                >
+                  <Menu className="h-5 w-5" />
+                </button>
+                <div className="min-w-0">
+                  <h1 className="truncate font-display text-base font-extrabold text-[#1C130C] sm:text-lg">
+                    {pageMeta.title}
+                  </h1>
+                  <p className="hidden truncate text-xs text-slate-500 sm:block">{pageMeta.subtitle}</p>
+                </div>
+              </div>
 
-          <div className="flex shrink-0 items-center gap-2.5">
-            <div className="hidden sm:block">
-              <SyncBadge mode={syncMode} />
-            </div>
-            <label className="sr-only" htmlFor="currency-select">
-              Currency
-            </label>
-            <select
-              id="currency-select"
-              value={currency}
-              onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-              className="rounded-xl border border-[#FF7A00]/20 bg-white/90 px-2.5 py-1.5 text-xs font-bold text-[#1C130C] shadow-xs"
-            >
-              <option value="INR">INR (₹)</option>
-              <option value="USD">USD ($)</option>
-              <option value="EUR">EUR (€)</option>
-              <option value="GBP">GBP (£)</option>
-            </select>
-            <button
-              type="button"
-              onClick={() => navigate('/assistant')}
-              className="btn-electric hidden items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold sm:inline-flex"
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              Ask AI
-            </button>
-          </div>
-        </header>
+              <div className="flex shrink-0 items-center gap-2.5">
+                <div className="hidden sm:block">
+                  <SyncBadge mode={syncMode} />
+                </div>
+                <label className="sr-only" htmlFor="currency-select">
+                  Currency
+                </label>
+                <select
+                  id="currency-select"
+                  value={currency}
+                  onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+                  className="rounded-xl border border-[#FF7A00]/20 bg-white/90 px-2.5 py-1.5 text-xs font-bold text-[#1C130C] shadow-xs"
+                >
+                  <option value="INR">INR (₹)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                </select>
+                <button
+                  type="button"
+                  onClick={() => navigate('/assistant')}
+                  className="btn-electric hidden items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold sm:inline-flex"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  Ask AI
+                </button>
+              </div>
+            </header>
 
-        <main className="perspective-1000 relative mx-auto w-full max-w-7xl flex-1 px-4 pb-24 pt-6 sm:px-6 lg:px-8 lg:pb-10">
-          <motion.div
-            key={location.pathname}
-            initial={{ opacity: 0, y: 12, rotateX: 1.5 }}
-            animate={{ opacity: 1, y: 0, rotateX: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            style={{ transformOrigin: 'top center' }}
-          >
-            <Outlet />
-          </motion.div>
-        </main>
+            <main className="perspective-1000 relative mx-auto w-full max-w-7xl flex-1 px-4 pb-24 pt-6 sm:px-6 lg:px-8 lg:pb-10">
+              <motion.div
+                key={location.pathname}
+                initial={{ opacity: 0, y: 12, rotateX: 1.5 }}
+                animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformOrigin: 'top center' }}
+              >
+                <Outlet />
+              </motion.div>
+            </main>
+          </>
+        )}
       </div>
 
-      {/* Mobile Glass Bottom Nav */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-[#FF7A00]/15 bg-[#FFF9F2]/95 px-1 py-1.5 backdrop-blur-xl lg:hidden">
-        {MOBILE_BAR.map(({ to, shortLabel, icon: Icon }) => (
-          <NavLink
-            key={to}
-            to={to}
-            className={({ isActive }) =>
-              `flex flex-col items-center gap-0.5 rounded-xl px-2.5 py-1 text-[10px] font-bold transition ${
-                isActive ? 'text-[#FF7A00]' : 'text-slate-500'
-              }`
-            }
-          >
-            <Icon className="h-[18px] w-[18px]" />
-            <span>{shortLabel}</span>
-          </NavLink>
-        ))}
-      </nav>
+      {/* Mobile Glass Bottom Nav (hidden on full-screen cinematic 3D showcase) */}
+      {!isCinematicShowcase && (
+        <nav className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-[#FF7A00]/15 bg-[#FFF9F2]/95 px-1 py-1.5 backdrop-blur-xl lg:hidden">
+          {MOBILE_BAR.map(({ to, shortLabel, icon: Icon }) => (
+            <NavLink
+              key={to}
+              to={to}
+              className={({ isActive }) =>
+                `flex flex-col items-center gap-0.5 rounded-xl px-2.5 py-1 text-[10px] font-bold transition ${
+                  isActive ? 'text-[#FF7A00]' : 'text-slate-500'
+                }`
+              }
+            >
+              <Icon className="h-[18px] w-[18px]" />
+              <span>{shortLabel}</span>
+            </NavLink>
+          ))}
+        </nav>
+      )}
 
       <ToastStack />
     </div>

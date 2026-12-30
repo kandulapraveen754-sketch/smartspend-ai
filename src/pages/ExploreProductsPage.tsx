@@ -243,9 +243,9 @@ export function ExploreProductsPage() {
             setParams(query.trim() ? { q: query.trim(), mode } : {});
             if (mode === 'live') void runLiveSearch(query, selectedCat);
           }}
-          className="flex flex-col gap-2.5 sm:flex-row"
+          className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
         >
-          <div className="relative flex-1">
+          <div className="relative box-border w-full min-w-0 sm:max-w-[480px] sm:flex-1">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
@@ -256,35 +256,37 @@ export function ExploreProductsPage() {
                   ? 'Search 120 sample products by name, brand, or category…'
                   : 'Search live stores (Acer Nitro V, Samsung Galaxy, Vivo V70)…'
               }
-              className="w-full rounded-xl border border-[#FF7A00]/20 bg-orange-50/55 py-2.5 pl-10 pr-4 text-sm text-[#1C130C] focus:border-[#FF7A00] focus:bg-white focus:outline-none"
+              className="box-border w-full rounded-xl border border-[#FF7A00]/25 bg-orange-50/55 py-2.5 pl-10 pr-4 text-sm text-[#1C130C] placeholder:text-slate-400 transition-all duration-200 focus:border-[#FF7A00] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FF7A00]/20"
             />
           </div>
-          {mode === 'sample' && query.trim() && (
+          <div className="flex flex-wrap items-center gap-2.5">
+            {mode === 'sample' && query.trim() && (
+              <button
+                type="button"
+                onClick={() => void runLiveSearch(query, selectedCat)}
+                className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FF7A00] to-[#E85D04] px-4 py-2.5 text-xs font-bold text-white shadow-[0_6px_18px_-6px_rgba(255,122,0,0.55)] transition hover:brightness-105"
+              >
+                <Globe className="h-3.5 w-3.5" /> Search Live Prices
+              </button>
+            )}
+            {mode === 'live' && (
+              <button
+                type="submit"
+                disabled={liveLoading}
+                className="btn-electric inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl px-5 py-2.5 text-xs font-bold disabled:opacity-60"
+              >
+                <Search className="h-3.5 w-3.5" />
+                {liveLoading ? 'Searching…' : 'Search Live'}
+              </button>
+            )}
             <button
               type="button"
-              onClick={() => void runLiveSearch(query, selectedCat)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FF7A00] to-[#E85D04] px-4 py-2.5 text-xs font-bold text-white shadow-[0_6px_18px_-6px_rgba(255,122,0,0.55)] transition hover:brightness-105"
+              onClick={() => navigate(`/compare?q=${encodeURIComponent(query)}`)}
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-orange-200/75 bg-white px-4 py-2.5 text-xs font-semibold text-[#1C130C] transition hover:bg-orange-50/55"
             >
-              <Globe className="h-3.5 w-3.5" /> Search Live Prices
+              <Scale className="h-4 w-4 text-[#FF7A00]" /> Compare
             </button>
-          )}
-          {mode === 'live' && (
-            <button
-              type="submit"
-              disabled={liveLoading}
-              className="btn-electric inline-flex items-center justify-center gap-1.5 rounded-xl px-5 py-2.5 text-xs font-bold disabled:opacity-60"
-            >
-              <Search className="h-3.5 w-3.5" />
-              {liveLoading ? 'Searching…' : 'Search Live'}
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={() => navigate(`/compare?q=${encodeURIComponent(query)}`)}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-orange-200/75 bg-white px-4 py-2.5 text-xs font-semibold text-[#1C130C] hover:bg-orange-50/55"
-          >
-            <Scale className="h-4 w-4 text-[#FF7A00]" /> Compare
-          </button>
+          </div>
         </form>
 
         {mode === 'live' && (
